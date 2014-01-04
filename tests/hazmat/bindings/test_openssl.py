@@ -20,3 +20,6 @@ class TestOpenSSL(object):
         assert binding
         assert binding.lib
         assert binding.ffi
+
+    def test_is_available(self):
+        assert Binding.is_available() is True
