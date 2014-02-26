@@ -46,3 +46,7 @@ class InvalidKey(Exception):
 
 class InvalidToken(Exception):
     pass
+
+
+class UnsupportedPadding(Exception):
+    pass
