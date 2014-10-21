@@ -20,7 +20,7 @@ class Binding(object):
     """
     libscrypt API wrapper.
     """
-    _module_prefix = ""
+    _module_prefix = "cryptography_libscrypt."
     _modules = ["libscrypt"]
 
     ffi = None
@@ -32,6 +32,7 @@ class Binding(object):
     @classmethod
     def _ensure_ffi_initialized(cls):
         if cls.ffi is not None and cls.lib is not None:
-            return cls.ffi, cls.lib = build_ffi(
-                cls._module_prefix, cls._modules, "", "", ["scrypt"]
-            )
+            return
+        cls.ffi, cls.lib = build_ffi(
+            cls._module_prefix, cls._modules, "", "", ["scrypt"]
+        )
